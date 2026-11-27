@@ -89,6 +89,16 @@
   border: 1px solid color-mix(in srgb, var(--color-outline-variant) 15%, transparent);
 }
 
+/* Toast countdown: its animationend event closes the notification. */
+.toast-progress {
+  animation: toast-progress 6s linear forwards;
+}
+@keyframes toast-progress {
+  to {
+    transform: scaleX(0);
+  }
+}
+
 .material-symbols-outlined {
   font-variation-settings:
     "FILL" 0,

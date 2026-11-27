@@ -18,13 +18,15 @@ export const Navbar = () => {
   return (
     <nav className="fixed top-0 w-full z-50 bg-surface-container-low/80 backdrop-blur-md shadow-sm">
       <div className="flex justify-between items-center py-4 page-shell">
-        <div className="flex items-center">
+        <Link to="/" className="flex items-center" aria-label="Muhammad Umer Iqbal — home">
           <img
             src="/logo.png"
-            alt="Umer Iqbal — AI Engineer | Full-Stack Developer"
+            alt="Muhammad Umer Iqbal — AI Engineer"
+            width={750}
+            height={162}
             className="h-9 sm:h-10 w-auto object-contain"
           />
-        </div>
+        </Link>
 
         <div className="hidden xl:flex gap-6 font-body text-xs uppercase tracking-widest">
           {navLinks.map((link) => {

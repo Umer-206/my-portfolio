@@ -29,7 +29,7 @@ export const Hero = () => {
               Building Intelligent Systems
             </span>{" "}
             for
-          </span>
+          </span>{" "}
           <span className="block text-5xl md:text-6xl lg:text-7xl font-bold italic text-primary leading-tight min-h-[1.15em]">
             {typedWord}
             <span className="inline-block w-[2px] h-[0.8em] align-middle bg-primary ml-1 animate-pulse" />
@@ -66,7 +66,10 @@ export const Hero = () => {
         >
           <img
             src="/p1111.png"
-            alt="M. Umer Iqbal, AI Engineer"
+            alt="Muhammad Umer Iqbal, AI Engineer"
+            width={1023}
+            height={1537}
+            fetchPriority="high"
             className="w-full h-full object-cover object-top scale-[1.1] origin-top -translate-y-[10%]"
           />
         </div>

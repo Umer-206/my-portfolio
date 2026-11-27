@@ -1,20 +1,21 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
-import { PROJECTS } from "../projects/projects.data";
-import { DEFAULT_OG_IMAGE, PAGE_SEO, SITE_NAME, SITE_URL } from "../../seo/seo.config";
+import { buildHead, JSON_LD_ELEMENT_ID, type MetaTag } from "../../seo/head";
+import { resolvePage } from "../../seo/routes";
 
 /**
- * Updates the document's crawler-facing metadata on every route change.
+ * Keeps the document's crawler-facing metadata in sync on client-side
+ * navigation.
  *
- * Tags are upserted in place rather than rendered as JSX: index.html ships a
- * static copy of each tag so crawlers and link unfurlers see real metadata
- * before any JS runs, and rendering duplicates would leave the stale static
- * <title>/<meta> first in the document — which is the copy consumers read.
+ * The static HTML already ships the full <head> for its route (generated from
+ * the same buildHead() model), so this only matters after the first
+ * navigation. Tags are upserted in place rather than rendered as JSX: a
+ * rendered duplicate would leave the stale static tag first in the document,
+ * and first is the copy consumers read.
  */
 
-const upsertMeta = (attr: "name" | "property", key: string, content: string) => {
-  const selector = `meta[${attr}="${key}"]`;
-  let tag = document.head.querySelector<HTMLMetaElement>(selector);
+const upsertMeta = ({ attr, key, content }: MetaTag) => {
+  let tag = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`);
 
   if (!tag) {
     tag = document.createElement("meta");
@@ -25,8 +26,13 @@ const upsertMeta = (attr: "name" | "property", key: string, content: string) => 
   tag.setAttribute("content", content);
 };
 
-const upsertCanonical = (href: string) => {
+const setCanonical = (href: string | null) => {
   let tag = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+
+  if (!href) {
+    tag?.remove();
+    return;
+  }
 
   if (!tag) {
     tag = document.createElement("link");
@@ -37,36 +43,34 @@ const upsertCanonical = (href: string) => {
   tag.setAttribute("href", href);
 };
 
+const setJsonLd = (json: string | null) => {
+  let script = document.getElementById(JSON_LD_ELEMENT_ID);
+
+  if (!json) {
+    script?.remove();
+    return;
+  }
+
+  if (!script) {
+    script = document.createElement("script");
+    script.id = JSON_LD_ELEMENT_ID;
+    script.setAttribute("type", "application/ld+json");
+    document.head.appendChild(script);
+  }
+
+  script.textContent = json;
+};
+
 export const Seo = () => {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    const project = PROJECTS.find((p) => pathname.replace(/\/$/, "") === `/projects/${p.slug}`);
-    const page = project
-      ? { title: `${project.title} | ${SITE_NAME}`, description: project.summary }
-      : (PAGE_SEO[pathname] ?? PAGE_SEO["/"]);
-    // Collapse a trailing slash so /skills/ and /skills don't self-report as
-    // two canonical URLs; the root stays "/".
-    const path = pathname !== "/" ? pathname.replace(/\/$/, "") : "";
-    const canonical = `${SITE_URL}${path}`;
+    const head = buildHead(resolvePage(pathname));
 
-    document.title = page.title;
-
-    upsertCanonical(canonical);
-    upsertMeta("name", "description", page.description);
-
-    upsertMeta("property", "og:type", pathname === "/" ? "profile" : "website");
-    upsertMeta("property", "og:site_name", SITE_NAME);
-    upsertMeta("property", "og:url", canonical);
-    upsertMeta("property", "og:title", page.title);
-    upsertMeta("property", "og:description", page.description);
-    upsertMeta("property", "og:image", DEFAULT_OG_IMAGE);
-    upsertMeta("property", "og:image:alt", `${SITE_NAME}, AI Engineer`);
-
-    upsertMeta("name", "twitter:card", "summary_large_image");
-    upsertMeta("name", "twitter:title", page.title);
-    upsertMeta("name", "twitter:description", page.description);
-    upsertMeta("name", "twitter:image", DEFAULT_OG_IMAGE);
+    document.title = head.title;
+    head.meta.forEach(upsertMeta);
+    setCanonical(head.canonical);
+    setJsonLd(head.jsonLd);
   }, [pathname]);
 
   return null;

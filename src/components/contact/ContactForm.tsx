@@ -1,26 +1,54 @@
-import { useState, type FormEvent } from "react";
+import { Fragment, useCallback, useState, type FormEvent } from "react";
+import { Toast, type ToastData } from "../common/Toast";
+import { CountrySelect } from "./CountrySelect";
 
 /** Form service URL (e.g. https://formspree.io/f/xxxx). See .env.example. */
 const ENDPOINT: string | undefined = import.meta.env.VITE_CONTACT_ENDPOINT;
 
 const LINKEDIN = "https://www.linkedin.com/in/muhammad-umer-iqbal-b73768185/";
 
-type Status = "idle" | "sending" | "sent" | "error";
+const MESSAGE_LIMIT = 3000;
 
 const fieldClass =
-  "w-full rounded-sm border border-outline-variant bg-surface-container-lowest px-4 py-3 font-body text-on-surface focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20";
+  "peer w-full rounded-lg border border-outline-variant/70 bg-surface-container-low/60 py-3.5 pl-12 pr-4 font-body text-on-surface placeholder:text-outline/70 transition-all hover:border-outline focus:border-primary focus:bg-surface-container-lowest focus:outline-none focus:ring-4 focus:ring-primary/10";
 const labelClass =
-  "block mb-2 font-label text-xs uppercase tracking-widest text-on-surface-variant";
+  "mb-2 block font-label text-xs font-semibold uppercase tracking-widest text-on-surface-variant";
+const iconClass =
+  "material-symbols-outlined pointer-events-none absolute left-4 top-3.5 text-xl text-outline transition-colors peer-focus:text-primary";
+
+const FIELDS = [
+  { name: "name", label: "Name", type: "text", icon: "person", placeholder: "Your full name", max: 100, autoComplete: "name" },
+  { name: "email", label: "Email", type: "email", icon: "mail", placeholder: "you@company.com", max: 150, autoComplete: "email" },
+  {
+    name: "whatsapp",
+    label: "WhatsApp number",
+    optional: true,
+    type: "tel",
+    icon: "call",
+    placeholder: "+92 300 1234567",
+    max: 20,
+    autoComplete: "tel",
+    // Digits with an optional leading +, spaces, dashes or brackets.
+    pattern: String.raw`\+?[0-9 \(\)\-]{7,20}`,
+    title: "Enter your number with country code, e.g. +92 300 1234567",
+  },
+  { name: "subject", label: "Subject", type: "text", icon: "edit_note", placeholder: "What is this about?", max: 150, autoComplete: "off" },
+];
 
 export const ContactForm = () => {
-  const [status, setStatus] = useState<Status>("idle");
+  const [sending, setSending] = useState(false);
+  const [toast, setToast] = useState<ToastData | null>(null);
+  const [length, setLength] = useState(0);
+
+  const closeToast = useCallback(() => setToast(null), []);
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (!ENDPOINT) return;
 
     const form = event.currentTarget;
-    setStatus("sending");
+    setSending(true);
+    setToast(null);
     try {
       const response = await fetch(ENDPOINT, {
         method: "POST",
@@ -29,92 +57,134 @@ export const ContactForm = () => {
       });
       if (!response.ok) throw new Error(`Request failed: ${response.status}`);
       form.reset();
-      setStatus("sent");
+      setLength(0);
+      setToast({
+        id: Date.now(),
+        type: "success",
+        title: "Message sent",
+        message: "Thanks for reaching out. I will reply soon.",
+      });
     } catch {
-      setStatus("error");
+      setToast({
+        id: Date.now(),
+        type: "error",
+        title: "Message not sent",
+        message: (
+          <>
+            Please try again, or <LinkedInLink />.
+          </>
+        ),
+      });
+    } finally {
+      setSending(false);
     }
   };
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      className="bg-surface-container-low rounded-xl p-6 md:p-10 border border-outline-variant/40 shadow-sm grid gap-6"
-    >
-      <div className="grid sm:grid-cols-2 gap-6">
-        <div>
-          <label htmlFor="name" className={labelClass}>
-            Name
-          </label>
-          <input
-            id="name"
-            name="name"
-            required
-            maxLength={100}
-            autoComplete="name"
-            className={fieldClass}
-          />
+    <>
+      <form onSubmit={handleSubmit} className="grid content-start gap-6 p-6 sm:p-10 lg:p-12">
+        <div className="grid gap-6 sm:grid-cols-2">
+          {FIELDS.map((field) => (
+            <Fragment key={field.name}>
+              {/* Country sits before Subject, so tab order matches the layout. */}
+              {field.name === "subject" && (
+                <div>
+                  <label htmlFor="country" className={labelClass}>
+                    Country
+                  </label>
+                  <CountrySelect className={fieldClass} iconClass={iconClass} />
+                </div>
+              )}
+              <div className={field.name === "subject" ? "sm:col-span-2" : ""}>
+                <label htmlFor={field.name} className={labelClass}>
+                  {field.label}
+                  {field.optional && <span className="font-normal normal-case"> (optional)</span>}
+                </label>
+                <div className="relative">
+                  <input
+                    id={field.name}
+                    name={field.name}
+                    type={field.type}
+                    placeholder={field.placeholder}
+                    required={!field.optional}
+                    pattern={field.pattern}
+                    title={field.title}
+                    maxLength={field.max}
+                    autoComplete={field.autoComplete}
+                    className={fieldClass}
+                  />
+                  <span aria-hidden="true" className={iconClass}>
+                    {field.icon}
+                  </span>
+                </div>
+              </div>
+            </Fragment>
+          ))}
         </div>
+
         <div>
-          <label htmlFor="email" className={labelClass}>
-            Email
+          <label htmlFor="message" className={labelClass}>
+            Message
           </label>
-          <input
-            id="email"
-            name="email"
-            type="email"
-            required
-            maxLength={150}
-            autoComplete="email"
-            className={fieldClass}
-          />
+          <div className="relative">
+            <textarea
+              id="message"
+              name="message"
+              placeholder="Tell me about your project, role or question..."
+              required
+              rows={6}
+              maxLength={MESSAGE_LIMIT}
+              onChange={(event) => setLength(event.target.value.length)}
+              className={`${fieldClass} resize-y`}
+            />
+            <span aria-hidden="true" className={iconClass}>
+              chat
+            </span>
+          </div>
+          <p className="mt-1 text-right font-label text-xs tabular-nums text-outline">
+            {length} / {MESSAGE_LIMIT}
+          </p>
         </div>
-      </div>
-      <div>
-        <label htmlFor="subject" className={labelClass}>
-          Subject
-        </label>
-        <input id="subject" name="subject" required maxLength={150} className={fieldClass} />
-      </div>
-      <div>
-        <label htmlFor="message" className={labelClass}>
-          Message
-        </label>
-        <textarea
-          id="message"
-          name="message"
-          required
-          rows={6}
-          maxLength={3000}
-          className={fieldClass}
-        />
-      </div>
 
-      {/* Honeypot: hidden from people, often filled in by spam bots. */}
-      <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" className="hidden" />
+        {/* Honeypot: hidden from people, often filled in by spam bots. */}
+        <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" className="hidden" />
 
-      <button
-        type="submit"
-        disabled={!ENDPOINT || status === "sending"}
-        className="cursor-pointer justify-self-start inline-flex items-center gap-2 bg-gradient-to-r from-primary to-primary-container text-on-primary px-8 py-3 rounded-sm font-label text-sm uppercase tracking-wider hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed"
-      >
-        {status === "sending" ? "Sending…" : "Send message"}
-        <span className="material-symbols-outlined text-sm">send</span>
-      </button>
+        <button
+          type="submit"
+          disabled={!ENDPOINT || sending}
+          aria-busy={sending}
+          className="group inline-flex w-full cursor-pointer items-center justify-center gap-3 rounded-lg bg-gradient-to-r from-primary to-primary-container px-8 py-4 font-label text-sm font-semibold uppercase tracking-widest text-on-primary shadow-lg shadow-primary/25 transition-all hover:-translate-y-0.5 hover:shadow-xl hover:shadow-primary/30 disabled:translate-y-0 disabled:cursor-not-allowed disabled:opacity-60 disabled:shadow-none"
+        >
+          {sending ? "Sending…" : "Send message"}
+          {sending ? (
+            <span
+              aria-hidden="true"
+              className="h-4 w-4 animate-spin rounded-full border-2 border-on-primary/40 border-t-on-primary"
+            />
+          ) : (
+            <span
+              aria-hidden="true"
+              className="material-symbols-outlined text-base transition-transform group-hover:translate-x-1"
+            >
+              send
+            </span>
+          )}
+        </button>
 
-      <p role="status" className="font-body text-sm text-on-surface-variant empty:hidden">
-        {status === "sent" && "Thanks, your message was sent. I will reply soon."}
-        {(status === "error" || !ENDPOINT) && (
-          <>
-            {ENDPOINT
-              ? "Your message could not be sent. Please try again, or "
-              : "The form is not available yet. Please "}
-            <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" className="text-primary underline">
-              message me on LinkedIn
-            </a>
-            .
-          </>
+        {!ENDPOINT && (
+          <p role="status" className="font-body text-sm text-on-surface-variant">
+            The form is not available yet. Please <LinkedInLink />.
+          </p>
         )}
-      </p>
-    </form>
+      </form>
+
+      <Toast toast={toast} onClose={closeToast} />
+    </>
   );
 };
+
+const LinkedInLink = () => (
+  <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" className="text-primary underline">
+    message me on LinkedIn
+  </a>
+);

@@ -14,17 +14,16 @@ export const useTypewriter = ({
   pauseMs = 1600,
 }: UseTypewriterOptions) => {
   const [wordIndex, setWordIndex] = useState(0);
-  const [text, setText] = useState("");
+  // Start on the full first word, so the pre-rendered headline is a complete
+  // sentence. The cycle then pauses, deletes and types the next word.
+  const [text, setText] = useState(words[0] ?? "");
   const [phase, setPhase] = useState<"typing" | "pausing" | "deleting">("typing");
 
   useEffect(() => {
     if (words.length === 0) return;
 
-    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReducedMotion) {
-      setText(words[0]);
-      return;
-    }
+    // Reduced motion keeps the first word, which is already shown.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const currentWord = words[wordIndex % words.length];
 
@@ -53,8 +52,11 @@ export const useTypewriter = ({
       );
       return () => clearTimeout(timeout);
     }
-    setWordIndex((i) => (i + 1) % words.length);
-    setPhase("typing");
+    const timeout = setTimeout(() => {
+      setWordIndex((i) => (i + 1) % words.length);
+      setPhase("typing");
+    }, 0);
+    return () => clearTimeout(timeout);
   }, [text, phase, wordIndex, words, typingSpeedMs, deletingSpeedMs, pauseMs]);
 
   return text;
