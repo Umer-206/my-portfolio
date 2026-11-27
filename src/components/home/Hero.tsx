@@ -37,7 +37,7 @@ export const Hero = () => {
         </h1>
 
         <p className="font-body text-lg text-on-surface-variant leading-relaxed max-w-2xl">
-          Transforming complex business problems into intelligent automated solutions. Specialized in AI Agents, Custom Chatbots, and High-Performance Web Appsusing Python and Next.js.
+          Transforming complex business problems into intelligent automated solutions. Specialized in AI Agents, Custom Chatbots, and High-Performance Web Apps using Python and Next.js.
         </p>
 
         <div className="flex flex-wrap gap-4 pt-4">
@@ -57,7 +57,7 @@ export const Hero = () => {
         </div>
       </div>
 
-      <div className="lg:col-span-5 relative">
+      <div className="lg:col-span-5 relative w-full lg:justify-self-end lg:max-w-[max(20rem,calc((100svh-11rem)*0.8))]">
         <div
           className="aspect-[4/5] rounded-2xl overflow-hidden relative"
           style={{

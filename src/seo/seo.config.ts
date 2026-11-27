@@ -34,7 +34,7 @@ export const PAGE_SEO: Record<string, PageSeo> = {
   "/education": {
     title: "Education | Muhammad Umer Iqbal",
     description:
-      "Academic background of Muhammad Umer Iqbal — BS in Gaming & Multimedia (CGPA 3.2) from Superior University Lahore, with a focus on systems and algorithms.",
+      "Academic background of Muhammad Umer Iqbal — BS in Gaming & Multimedia (CGPA 3.24) from Superior University Lahore, with a focus on systems and algorithms.",
   },
   "/certifications": {
     title: "Certifications | Muhammad Umer Iqbal",
@@ -45,5 +45,10 @@ export const PAGE_SEO: Record<string, PageSeo> = {
     title: "Projects | Muhammad Umer Iqbal",
     description:
       "Selected projects by Muhammad Umer Iqbal — AI agents, chatbots, automation pipelines, data dashboards, and production web applications.",
+  },
+  "/contact": {
+    title: "Contact | Muhammad Umer Iqbal",
+    description:
+      "Contact Muhammad Umer Iqbal about AI engineering, automation, web and desktop application projects.",
   },
 };

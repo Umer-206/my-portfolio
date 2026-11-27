@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
+import { PROJECTS } from "../projects/projects.data";
 import { DEFAULT_OG_IMAGE, PAGE_SEO, SITE_NAME, SITE_URL } from "../../seo/seo.config";
 
 /**
@@ -40,7 +41,10 @@ export const Seo = () => {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    const page = PAGE_SEO[pathname] ?? PAGE_SEO["/"];
+    const project = PROJECTS.find((p) => pathname.replace(/\/$/, "") === `/projects/${p.slug}`);
+    const page = project
+      ? { title: `${project.title} | ${SITE_NAME}`, description: project.summary }
+      : (PAGE_SEO[pathname] ?? PAGE_SEO["/"]);
     // Collapse a trailing slash so /skills/ and /skills don't self-report as
     // two canonical URLs; the root stays "/".
     const path = pathname !== "/" ? pathname.replace(/\/$/, "") : "";

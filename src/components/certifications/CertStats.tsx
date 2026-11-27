@@ -16,12 +16,12 @@ const StatItem = ({ value, suffix = "", label }: Stat) => {
   const { ref, value: display } = useCountUp<HTMLDivElement>(value);
 
   return (
-    <div ref={ref} className="px-4 first:pl-0 last:pr-0">
+    <div ref={ref} className="min-w-0 px-2 sm:px-4 text-center">
       <span className="block font-headline text-5xl md:text-6xl font-bold text-tertiary tabular-nums leading-none mb-2">
         {display}
         {suffix}
       </span>
-      <span className="font-label text-xs md:text-sm uppercase tracking-widest text-on-surface-variant">
+      <span className="block break-words font-label text-[0.625rem] sm:text-xs md:text-sm uppercase sm:tracking-widest text-on-surface-variant">
         {label}
       </span>
     </div>

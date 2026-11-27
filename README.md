@@ -1,23 +1,24 @@
 # Muhammad Umer Iqbal — Portfolio
 
 Personal portfolio site for Muhammad Umer Iqbal, AI Engineer.
-Live at **https://muhammadumeriqbal.com**.
+Live at **<https://muhammadumeriqbal.com>**.
 
-A client-rendered multi-page React SPA: six routes (Home, Experience, Skills,
-Education, Certifications, Projects) sharing a persistent navbar and footer.
+A client-rendered multi-page React SPA: Home, Experience, Skills, Education,
+Certifications, Projects (with a detail page per project) and Contact, sharing a
+persistent navbar and footer.
 
 ## Stack
 
-| Concern    | Choice |
-| ---------- | ------ |
-| Framework  | React 19 |
-| Build      | Vite 8 |
-| Language   | TypeScript 5.9 (strict, project references) |
-| Styling    | Tailwind CSS 4 — CSS-first `@theme`, **no `tailwind.config.js`** |
-| Routing    | React Router 7 (`BrowserRouter`) |
-| Animation  | Framer Motion |
-| Icons      | Material Symbols (webfont) + lucide-react |
-| Hosting    | Vercel |
+| Concern   | Choice                                                           |
+| --------- | ---------------------------------------------------------------- |
+| Framework | React 19                                                         |
+| Build     | Vite 8                                                           |
+| Language  | TypeScript 5.9 (strict, project references)                      |
+| Styling   | Tailwind CSS 4 — CSS-first `@theme`, **no `tailwind.config.js`** |
+| Routing   | React Router 7 (`BrowserRouter`)                                 |
+| Animation | Framer Motion                                                    |
+| Icons     | Material Symbols (webfont) + lucide-react                        |
+| Hosting   | Vercel                                                           |
 
 ## Getting started
 
@@ -33,7 +34,7 @@ npm run lint     # ESLint
 
 ## Project structure
 
-```
+```text
 .
 ├── index.html                  # Single HTML entry. Holds static SEO tags + JSON-LD
 ├── vite.config.ts              # React + Tailwind plugins; polling file-watcher (see Notes)
@@ -50,7 +51,7 @@ npm run lint     # ESLint
 │   ├── Education11.jpg
 │   ├── Umer_Iqbal_AI_Engineer_CV.pdf
 │   ├── certificates/           # Certificate images — README.txt lists expected filenames
-│   └── projects/               # Project thumbnails
+│   └── projects/               # Project images — see README.txt
 │
 └── src/
     ├── main.tsx                # Root render: StrictMode > BrowserRouter > App
@@ -58,12 +59,14 @@ npm run lint     # ESLint
     ├── index.css               # Tailwind import, @theme design tokens, .ghost-border utility
     │
     ├── pages/                  # One file per route. Thin — they only compose sections
-    │   ├── Home.tsx            # /               Hero + Expertise
+    │   ├── Home.tsx            # /               Hero + Expertise + Projects + CTA
     │   ├── Experience.tsx      # /experience     Header + Timeline
     │   ├── Skills.tsx          # /skills
     │   ├── Education.tsx       # /education
     │   ├── Certifications.tsx  # /certifications Header + Stats + Grid
-    │   └── Projects.tsx        # /projects
+    │   ├── Projects.tsx        # /projects       Header + Filters + Grid
+    │   ├── ProjectDetail.tsx   # /projects/:slug
+    │   └── Contact.tsx         # /contact        Header + Form
     │
     ├── components/
     │   ├── layout/             # Site-wide chrome, rendered once in App.tsx
@@ -73,12 +76,13 @@ npm run lint     # ESLint
     │   │   └── Seo.tsx         # Applies per-route metadata (see SEO below)
     │   ├── common/             # Shared across pages
     │   │   └── DrawUnderline.tsx  # Animated underline used by every page header
-    │   ├── home/               # Hero.tsx · Expertise.tsx (renders StatsBar.tsx)
+    │   ├── home/               # Hero · Expertise (+ StatsBar) · HomeProjects · ContactCta
     │   ├── experience/         # ExperienceHeader.tsx · ExperienceTimeline.tsx
     │   ├── skills/             # SkillsHeader.tsx · SkillsGrid.tsx
-    │   ├── education/          # EducationHeader.tsx · EducationGrid.tsx
+    │   ├── education/          # Header · Grid · DegreeCard · SemesterCourses · *.data.ts
     │   ├── certifications/     # CertificationsHeader.tsx · CertStats.tsx · CertificationsGrid.tsx
-    │   └── projects/           # ProjectsHeader.tsx · ProjectsGrid.tsx
+    │   ├── projects/           # Header · Filters · Grid · Card · Carousel · DetailView · data
+    │   └── contact/            # ContactHeader.tsx · ContactForm.tsx
     │
     ├── hooks/
     │   ├── useTypewriter.ts    # Cycling typewriter effect in the hero headline
@@ -97,7 +101,23 @@ npm run lint     # ESLint
 - **Content is colocated with its component.** There is no CMS or data layer —
   the timeline entries, skill lists, certifications, and projects are `const`
   arrays at the top of the component that renders them. Edit content there.
+  Projects are the exception: the grid, detail pages and SEO share
+  `src/components/projects/projects.data.ts`.
 - **One component per file**, named export, matching the filename.
+
+## Adding a project
+
+Add an entry to `projects.data.ts` with a unique `slug` and at least one
+category, put its cover in `public/projects/`, and add its URL to
+`public/sitemap.xml`. The `role`, `problem`, `highlights` and `screenshots`
+fields are optional and appear on the detail page when filled in.
+
+## Contact form
+
+The form posts to the URL in `VITE_CONTACT_ENDPOINT` (for example a Formspree
+endpoint). Copy [`.env.example`](.env.example) to `.env.local`, and set the same
+variable in Vercel. Without it, the send button is disabled and visitors are
+pointed to LinkedIn.
 
 ## Design system
 
@@ -152,5 +172,5 @@ rewrites, so `/sitemap.xml` and `/robots.txt` still serve as real files.
   public image added while the server runs may still need a hard refresh.
 - **Adding a certificate or project image**: drop the file in
   `public/certificates/` or `public/projects/` and reference it from the matching
-  grid component. `public/certificates/README.txt` lists the expected filenames.
+  grid component or `projects.data.ts`. `public/certificates/README.txt` lists the expected filenames.
   A card whose image is missing hides the image rather than erroring.

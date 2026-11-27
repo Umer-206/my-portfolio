@@ -20,18 +20,30 @@ const DATA_ANALYSIS = ["Pandas", "NumPy", "Matplotlib", "Seaborn", "Power BI", "
 const PROGRAMMING = [
   { name: "Python", dot: "group-hover:bg-blue-500 group-active:bg-blue-500" },
   { name: "C#", dot: "group-hover:bg-purple-500 group-active:bg-purple-500" },
+  { name: "PHP", dot: "group-hover:bg-violet-500 group-active:bg-violet-500" },
+  { name: "JavaScript", dot: "group-hover:bg-amber-500 group-active:bg-amber-500" },
+  { name: "TypeScript", dot: "group-hover:bg-cyan-500 group-active:bg-cyan-500" },
 ];
 
 const FRONTEND = [
   { name: "React", dot: "group-hover:bg-cyan-500 group-active:bg-cyan-500" },
+  { name: "Next.js", dot: "group-hover:bg-blue-500 group-active:bg-blue-500" },
   { name: "Bootstrap", dot: "group-hover:bg-violet-500 group-active:bg-violet-500" },
-  { name: "PHP (Laravel)", dot: "group-hover:bg-rose-500 group-active:bg-rose-500" },
+  { name: "jQuery", dot: "group-hover:bg-rose-500 group-active:bg-rose-500" },
+];
+
+const BACKEND_DESKTOP = [
+  { name: "FastAPI", dot: "group-hover:bg-emerald-500 group-active:bg-emerald-500" },
+  { name: "Laravel", dot: "group-hover:bg-rose-500 group-active:bg-rose-500" },
+  { name: "Electron", dot: "group-hover:bg-cyan-500 group-active:bg-cyan-500" },
+  { name: "MySQL", dot: "group-hover:bg-amber-500 group-active:bg-amber-500" },
+  { name: "SQLite", dot: "group-hover:bg-blue-500 group-active:bg-blue-500" },
 ];
 
 /** Light card that turns dark (#1b1c1d) on hover/tap. */
 const SkillCard = ({ className = "", children }: { className?: string; children: ReactNode }) => (
   <section
-    className={`group bg-surface-container-low rounded-xl p-8 border border-outline-variant/40 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:border-transparent hover:bg-[#1b1c1d] active:-translate-y-1 active:shadow-xl active:border-transparent active:bg-[#1b1c1d] ${className}`}
+    className={`group bg-surface-container-low rounded-xl p-6 sm:p-8 border border-outline-variant/40 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:border-transparent hover:bg-[#1b1c1d] active:-translate-y-1 active:shadow-xl active:border-transparent active:bg-[#1b1c1d] ${className}`}
   >
     {children}
   </section>
@@ -55,11 +67,11 @@ export const SkillsGrid = () => {
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
       {/* AI & ML Frameworks */}
-      <SkillCard className="col-span-1 lg:col-span-2">
+      <SkillCard className="col-span-1 md:col-span-2">
         <CardHeading icon="hub" iconColor="text-primary">
           AI &amp; ML Frameworks
         </CardHeading>
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 min-[26rem]:grid-cols-2 sm:grid-cols-3 gap-4">
           {ML_FRAMEWORKS.map((skill) => (
             <div
               key={skill.name}
@@ -130,10 +142,11 @@ export const SkillsGrid = () => {
         <CardHeading icon="code" iconColor="text-primary">
           Languages &amp; Core Dev
         </CardHeading>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
           {[
             { title: "Programming", items: PROGRAMMING },
             { title: "Frontend / Web", items: FRONTEND },
+            { title: "Backend, Desktop & Data", items: BACKEND_DESKTOP },
           ].map((col) => (
             <div key={col.title}>
               <h3 className="font-label text-sm text-on-surface-variant uppercase tracking-widest mb-3 transition-colors group-hover:text-white/60 group-active:text-white/60">
@@ -157,14 +170,14 @@ export const SkillsGrid = () => {
       </SkillCard>
 
       {/* Platforms, Tools & Game Dev */}
-      <SkillCard className="col-span-1 lg:col-span-3">
+      <SkillCard className="col-span-1 md:col-span-2 lg:col-span-3">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
           {[
             {
               icon: "construction",
               iconHover: "group-hover:text-blue-400 group-active:text-blue-400",
               title: "Platforms & Tools",
-              body: "GitHub, Google Colab, Jupyter Notebooks, VS Code, Vercel, MySQL.",
+              body: "GitHub, GitHub Actions, Docker, Google Colab, Jupyter Notebooks, VS Code, Vercel.",
             },
             {
               icon: "sports_esports",

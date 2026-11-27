@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { useCountUp } from "../../hooks/useCountUp";
 import { StatsBar } from "./StatsBar";
 
@@ -10,12 +11,12 @@ export const Expertise = () => {
 
       <div className="flex items-baseline justify-between mb-12 border-b border-surface-container-high pb-4">
         <h2 className="font-headline text-3xl font-bold text-on-surface">Curated Expertise</h2>
-        <a
-          href="#"
+        <Link
+          to="/skills"
           className="font-label text-sm uppercase tracking-widest text-tertiary hover:underline decoration-tertiary underline-offset-4"
         >
           Full Technical Stack
-        </a>
+        </Link>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">

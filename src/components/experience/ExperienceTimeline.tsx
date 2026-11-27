@@ -66,16 +66,20 @@ export const ExperienceTimeline = () => {
         const alt = idx % 2 === 1;
 
         return (
-          <article key={item.role} className="relative pl-8 md:pl-16">
+          <article
+            key={item.role}
+            className="relative pl-5 sm:pl-8 md:pl-16 xl:grid xl:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] xl:gap-x-12 xl:items-start"
+          >
             <span
               className="absolute w-3.5 h-3.5 rounded-full z-20"
               style={{ backgroundColor: "#8a5d12", left: "-7px", top: "8px" }}
             />
 
-            <div className="flex flex-col md:flex-row md:items-baseline gap-2 mt-6 mb-4">
+            <div>
+            <div className="flex flex-col md:flex-row md:items-baseline xl:flex-col xl:items-start gap-2 mt-6 mb-4">
               <h2 className="font-headline text-3xl text-on-surface font-semibold">{item.role}</h2>
               <span
-                className={`font-label text-sm uppercase tracking-widest font-semibold ml-0 md:ml-4 ${
+                className={`font-label text-sm uppercase tracking-widest font-semibold ml-0 md:ml-4 xl:ml-0 ${
                   item.current ? "text-tertiary" : "text-secondary"
                 }`}
               >
@@ -86,15 +90,16 @@ export const ExperienceTimeline = () => {
             <h3 className="font-body text-xl text-on-surface-variant mb-6 font-medium">
               {item.company}
             </h3>
+            </div>
 
             <div
               className={
                 alt
-                  ? "bg-surface-container-lowest ghost-border p-8 rounded-xl rounded-tl-sm transition-all shadow-sm hover:shadow-md mb-12"
-                  : "bg-surface-container-low p-8 rounded-xl rounded-tl-sm transition-all hover:bg-surface-container mb-12"
+                  ? "bg-surface-container-lowest ghost-border p-5 sm:p-8 rounded-xl rounded-tl-sm transition-all shadow-sm hover:shadow-md mb-12 xl:mt-6 xl:mb-0"
+                  : "bg-surface-container-low p-5 sm:p-8 rounded-xl rounded-tl-sm transition-all hover:bg-surface-container mb-12 xl:mt-6 xl:mb-0"
               }
             >
-              <ul className="space-y-4 text-on-surface-variant leading-relaxed list-disc list-inside marker:text-primary mb-8">
+              <ul className="space-y-4 text-on-surface-variant leading-relaxed list-disc list-inside break-words marker:text-primary mb-8">
                 {item.points.map((point) => (
                   <li key={point}>{point}</li>
                 ))}

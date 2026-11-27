@@ -4,7 +4,7 @@ import { CertificationsGrid } from "../components/certifications/CertificationsG
 
 export const Certifications = () => {
   return (
-    <main className="flex-grow pt-32 pb-24 px-6 md:px-12 lg:px-24 max-w-7xl mx-auto w-full">
+    <main className="flex-grow pt-32 pb-24 page-shell">
       <CertificationsHeader />
       <CertStats />
       <CertificationsGrid />

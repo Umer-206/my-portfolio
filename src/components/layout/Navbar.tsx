@@ -8,6 +8,7 @@ const navLinks = [
   { name: "Education", href: "/education", built: true },
   { name: "Certifications", href: "/certifications", built: true },
   { name: "Projects", href: "/projects", built: true },
+  { name: "Contact", href: "/contact", built: true },
 ];
 
 export const Navbar = () => {
@@ -16,7 +17,7 @@ export const Navbar = () => {
 
   return (
     <nav className="fixed top-0 w-full z-50 bg-surface-container-low/80 backdrop-blur-md shadow-sm">
-      <div className="flex justify-between items-center px-6 sm:px-8 py-4 max-w-7xl mx-auto">
+      <div className="flex justify-between items-center py-4 page-shell">
         <div className="flex items-center">
           <img
             src="/logo.png"
@@ -25,9 +26,11 @@ export const Navbar = () => {
           />
         </div>
 
-        <div className="hidden md:flex gap-8 font-body text-xs uppercase tracking-widest">
+        <div className="hidden xl:flex gap-6 font-body text-xs uppercase tracking-widest">
           {navLinks.map((link) => {
-            const isActive = link.built && link.href === pathname;
+            const isActive =
+              link.built &&
+              (link.href === pathname || pathname.startsWith(`${link.href}/`));
             const className = isActive
               ? "text-primary border-b-2 border-primary pb-1"
               : "text-on-surface-variant hover:text-primary transition-all active:scale-95 duration-200 px-2 py-1 hover:bg-surface-container-high/50 rounded-sm";
@@ -48,7 +51,7 @@ export const Navbar = () => {
           href="https://www.linkedin.com/in/muhammad-umer-iqbal-b73768185/"
           target="_blank"
           rel="noopener noreferrer"
-          className="hidden md:flex items-center gap-2 bg-gradient-to-r from-primary to-primary-container text-on-primary px-6 py-2 rounded-sm font-label text-sm uppercase tracking-wider hover:opacity-90 transition-opacity"
+          className="hidden xl:flex items-center gap-2 bg-gradient-to-r from-primary to-primary-container text-on-primary px-6 py-2 rounded-sm font-label text-sm uppercase tracking-wider hover:opacity-90 transition-opacity"
         >
           Hire Me
           <span className="material-symbols-outlined" style={{ fontSize: "1.25rem" }}>
@@ -57,7 +60,7 @@ export const Navbar = () => {
         </a>
 
         <button
-          className="md:hidden text-on-surface p-2"
+          className="xl:hidden text-on-surface p-2"
           onClick={() => setIsOpen(!isOpen)}
           aria-label="Toggle menu"
         >
@@ -66,9 +69,11 @@ export const Navbar = () => {
       </div>
 
       {isOpen && (
-        <div className="md:hidden flex flex-col gap-1 px-6 pb-4 bg-surface-container-low">
+        <div className="xl:hidden flex flex-col gap-1 px-6 pb-4 bg-surface-container-low">
           {navLinks.map((link) => {
-            const isActive = link.built && link.href === pathname;
+            const isActive =
+              link.built &&
+              (link.href === pathname || pathname.startsWith(`${link.href}/`));
             const className = isActive
               ? "text-primary font-semibold py-2 font-label text-sm uppercase tracking-widest"
               : "text-on-surface-variant py-2 font-label text-sm uppercase tracking-widest";

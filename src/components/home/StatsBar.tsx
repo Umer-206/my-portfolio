@@ -10,7 +10,7 @@ interface StatItem {
 // client count has no source of truth yet — update here once confirmed.
 const STATS: StatItem[] = [
   { value: 13, suffix: "+", label: "Certifications" },
-  { value: 14, suffix: "+", label: "Projects Delivered" },
+  { value: 18, suffix: "+", label: "Projects Delivered" },
   { value: 5, suffix: "+", label: "Freelance Clients" },
 ];
 
@@ -33,7 +33,7 @@ const StatCounter = ({ value, suffix = "", label }: StatItem) => {
 export const StatsBar = () => {
   return (
     <div className="relative left-1/2 right-1/2 -mx-[50vw] w-screen bg-inverse-surface py-12 mb-12">
-      <div className="max-w-7xl mx-auto grid grid-cols-3 divide-x divide-white/10 px-6 sm:px-8">
+      <div className="grid grid-cols-3 divide-x divide-white/10 page-shell">
         {STATS.map((stat) => (
           <StatCounter key={stat.label} {...stat} />
         ))}

@@ -2,7 +2,7 @@ import { DrawUnderline } from "../common/DrawUnderline";
 
 export const ProjectsHeader = () => {
   return (
-    <header className="mb-20 text-center max-w-3xl mx-auto">
+    <header className="mb-12 text-center max-w-3xl mx-auto">
       <h1 className="font-headline text-5xl md:text-6xl font-bold mb-6 text-on-surface leading-tight tracking-tight">
         Selected <DrawUnderline className="text-primary">Projects</DrawUnderline>
       </h1>
@@ -10,7 +10,7 @@ export const ProjectsHeader = () => {
         A curated exhibition of artificial intelligence engineering, showcasing production-ready
         APIs, multi-agent systems, and robust automation pipelines.
       </p>
-      <div className="h-px w-24 bg-tertiary-fixed-dim mx-auto mt-12 opacity-50" />
+      <div className="h-px w-24 bg-tertiary-fixed-dim mx-auto mt-8 opacity-50" />
     </header>
   );
 };

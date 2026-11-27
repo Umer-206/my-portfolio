@@ -63,7 +63,22 @@
   --radius-lg: 0.25rem;
 }
 
+/* Full-width page container: the side gutters grow with the screen. */
+@utility page-shell {
+  width: 100%;
+  padding-inline: clamp(1.5rem, 4vw, 6rem);
+}
+
 @layer base {
+  /*
+   * Every Tailwind size is in rem, so scaling the root font scales the whole
+   * design: 16px up to a 1440px-wide screen, about 18px at 1920px, 20px at
+   * 2560px and 25px on 4K. Large monitors then look like the laptop layout.
+   */
+  html {
+    font-size: clamp(1rem, 0.6786rem + 0.3571vw, 1.75rem);
+  }
+
   body {
     @apply bg-surface-container-lowest text-on-surface antialiased font-body overflow-x-hidden;
   }

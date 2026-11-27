@@ -9,6 +9,8 @@ import { Skills } from "./pages/Skills";
 import { Education } from "./pages/Education";
 import { Certifications } from "./pages/Certifications";
 import { Projects } from "./pages/Projects";
+import { ProjectDetail } from "./pages/ProjectDetail";
+import { Contact } from "./pages/Contact";
 
 function App() {
   return (
@@ -23,6 +25,8 @@ function App() {
         <Route path="/education" element={<Education />} />
         <Route path="/certifications" element={<Certifications />} />
         <Route path="/projects" element={<Projects />} />
+        <Route path="/projects/:slug" element={<ProjectDetail />} />
+        <Route path="/contact" element={<Contact />} />
       </Routes>
       <Footer />
     </div>
