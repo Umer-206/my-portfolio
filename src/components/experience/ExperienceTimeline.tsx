@@ -10,7 +10,7 @@ interface ExperienceItem {
 const EXPERIENCE: ExperienceItem[] = [
   {
     role: "AI Engineer",
-    company: "Bristol Mare Biotech",
+    company: "Bristol Mayer Biotech Pakistan (Pvt.) Ltd.",
     period: "Present · 1+ year",
     current: true,
     points: [
